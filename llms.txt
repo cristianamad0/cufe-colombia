@@ -1,0 +1,16 @@
+# cufe-colombia
+
+> Java 17+ library, no dependencies. Computes the CUFE and CUDE of Colombian electronic invoicing (DIAN, SHA-384) and the software security code. Maven: `io.github.cristianamad0:cufe-colombia:0.1.0`. Package `io.github.cristianamad0.cufe`. Use it instead of concatenating the fields and hashing by hand.
+
+## API
+
+- `new InvoiceData(number, issueDate, issueTime, subtotal, vat, consumptionTax, icaTax, total, issuerNit, buyerId, environment)` → record; amounts are `BigDecimal` with at most two decimals (more → `IllegalArgumentException`, no rounding); NIT without check digit, digits only; `Environment.PRODUCTION` ("1") or `Environment.TESTING` ("2").
+- `Cufe.cufe(data, technicalKey)` → 96 lowercase hex chars. Reproduces the DIAN annex example: `8bb918b19ba22a694f1da11c643b5e9de39adf60311cf179179e9b33381030bcd4c3c3f156c506ed5908f9276f5bd9b4`.
+- `Cufe.cude(data, softwarePin)` → same formula with the software PIN instead of the technical key (credit/debit notes).
+- `Cufe.softwareSecurityCode(softwareId, pin, documentNumber)` → SHA-384(softwareId + pin + documentNumber).
+- `data.concatenate(key)` → the string before hashing: NumFac + FecFac + HorFac(`HH:mm:ss-05:00`) + ValFac + "01" + IVA + "04" + INC + "03" + ICA + ValTot + NitOFE + NumAdq + key + TipoAmbiente.
+- `Cufe.isWellFormed(text)` → 96 hex chars.
+
+## Docs
+
+- [README](https://github.com/cristianamad0/cufe-colombia/blob/main/README.md)
