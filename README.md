@@ -14,11 +14,11 @@
 <dependency>
   <groupId>io.github.cristianamad0</groupId>
   <artifactId>cufe-colombia</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
-Gradle: `implementation("io.github.cristianamad0:cufe-colombia:0.1.0")`
+Gradle: `implementation("io.github.cristianamad0:cufe-colombia:0.1.1")`
 
 ## Uso
 
