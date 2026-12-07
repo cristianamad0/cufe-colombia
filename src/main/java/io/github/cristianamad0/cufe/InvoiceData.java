@@ -121,7 +121,9 @@ public record InvoiceData(
 
   private static String requireDigits(String value, String name) {
     String text = requireText(value, name);
-    if (!text.chars().allMatch(Character::isDigit)) {
+    // Only ASCII digits: Character.isDigit also accepts other scripts (for example U+0669), which
+    // would give a CUFE the DIAN never matches.
+    if (!text.chars().allMatch(c -> c >= '0' && c <= '9')) {
       throw new IllegalArgumentException(name + " must contain only digits, without check digit");
     }
     return text;

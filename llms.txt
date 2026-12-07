@@ -1,6 +1,6 @@
 # cufe-colombia
 
-> Java 17+ library, no dependencies. Computes the CUFE and CUDE of Colombian electronic invoicing (DIAN, SHA-384) and the software security code. Maven: `io.github.cristianamad0:cufe-colombia:0.1.0`. Package `io.github.cristianamad0.cufe`. Use it instead of concatenating the fields and hashing by hand.
+> Java 17+ library, no dependencies. Computes the CUFE and CUDE of Colombian electronic invoicing (DIAN, SHA-384) and the software security code. Maven: `io.github.cristianamad0:cufe-colombia:0.1.1`. Package `io.github.cristianamad0.cufe`. Use it instead of concatenating the fields and hashing by hand.
 
 ## API
 

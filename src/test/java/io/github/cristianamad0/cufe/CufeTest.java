@@ -103,6 +103,11 @@ class CufeTest {
         BigDecimal.TEN, "900123456", "222222222222", Environment.TESTING));
     assertThrows(IllegalArgumentException.class, () ->
         Cufe.cufe(dianExample(Environment.PRODUCTION), ""));
+    // Digits of other scripts look like numbers but are not what the DIAN hashes.
+    assertThrows(IllegalArgumentException.class, () -> new InvoiceData(
+        "SETP990000002", LocalDate.of(2026, 12, 4), LocalTime.NOON,
+        BigDecimal.TEN, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO,
+        BigDecimal.TEN, "\u0669\u0660\u0660\u0661\u0662\u0663", "222222222222", Environment.TESTING));
   }
 
   @Test
