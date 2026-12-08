@@ -1,6 +1,6 @@
 # cufe-colombia
 
-> Java 17+ library, no dependencies. Computes the CUFE and CUDE of Colombian electronic invoicing (DIAN, SHA-384) and the software security code. Maven: `io.github.cristianamad0:cufe-colombia:0.1.1`. Package `io.github.cristianamad0.cufe`. Use it instead of concatenating the fields and hashing by hand.
+> Java 17+ library, no dependencies. Computes the CUFE and CUDE of Colombian electronic invoicing (DIAN, SHA-384), the CUNE of electronic payroll and the software security code. Maven: `io.github.cristianamad0:cufe-colombia:0.2.0`. Package `io.github.cristianamad0.cufe`. Use it instead of concatenating the fields and hashing by hand.
 
 ## API
 
@@ -10,6 +10,8 @@
 - `Cufe.softwareSecurityCode(softwareId, pin, documentNumber)` → SHA-384(softwareId + pin + documentNumber).
 - `data.concatenate(key)` → the string before hashing: NumFac + FecFac + HorFac(`HH:mm:ss-05:00`) + ValFac + "01" + IVA + "04" + INC + "03" + ICA + ValTot + NitOFE + NumAdq + key + TipoAmbiente.
 - `Cufe.isWellFormed(text)` → 96 hex chars.
+- `new PayrollData(number, generationDate, generationTime, accrued, deductions, employerNit, employeeId, PayrollDocumentType.PAYROLL|ADJUSTMENT, environment)` → amounts truncated to two decimals; `total()` = accrued − deductions; `PayrollData.deletion(number, date, time, employerNit, environment)` for an "Eliminar" adjustment note (0.00 amounts, employee "0", type 103).
+- `Cufe.cune(payrollData, softwarePin)` → SHA-384(NumNE + FecNE + HorNE(`HH:mm:ss-05:00`) + ValDev + ValDed + ValTolNE + NitNE + DocEmp + TipoXML (102/103) + Software-Pin + TipAmb). Resolución DIAN 000013 de 2021, numeral 8.1. The annex example's printed hash does not match its own string; tests use independently computed hashes.
 
 ## Docs
 
