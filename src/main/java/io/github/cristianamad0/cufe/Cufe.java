@@ -7,11 +7,16 @@ import java.util.HexFormat;
 import java.util.Objects;
 
 /**
- * CUFE and CUDE of Colombian electronic invoicing (DIAN), and the software security code.
+ * CUFE and CUDE of Colombian electronic invoicing (DIAN), CUNE of electronic payroll, and the
+ * software security code.
  *
  * <p>CUFE = SHA-384(NumFac + FecFac + HorFac + ValFac + "01" + ValImp1 + "04" + ValImp2 + "03" +
  * ValImp3 + ValTot + NitOFE + NumAdq + ClTec + TipoAmbiente). The tests reproduce the DIAN annex
  * example exactly.
+ *
+ * <p>CUNE = SHA-384(NumNE + FecNE + HorNE + ValDev + ValDed + ValTolNE + NitNE + DocEmp + TipoXML +
+ * Software-Pin + TipAmb), from the payroll technical annex (Resolución 000013 de 2021, numeral
+ * 8.1).
  *
  * <pre>{@code
  * InvoiceData data = new InvoiceData(
@@ -60,6 +65,26 @@ public final class Cufe {
   }
 
   /**
+   * Computes the CUNE of an electronic payroll support document or of its adjustment note.
+   *
+   * <pre>{@code
+   * PayrollData nomina = new PayrollData(
+   *     "N00001", LocalDate.of(2020, 1, 16), LocalTime.of(10, 53, 10),
+   *     new BigDecimal("3500000.00"), new BigDecimal("1000000.00"),
+   *     "700085371", "800199436", PayrollDocumentType.PAYROLL, Environment.PRODUCTION);
+   * String cune = Cufe.cune(nomina, softwarePin);   // 96 hexadecimal characters
+   * }</pre>
+   *
+   * @param data the payroll fields
+   * @param softwarePin PIN of the payroll software registered with the DIAN
+   * @return the CUNE: 96 lowercase hexadecimal characters
+   */
+  public static String cune(PayrollData data, String softwarePin) {
+    Objects.requireNonNull(data, "data");
+    return sha384(data.concatenate(softwarePin));
+  }
+
+  /**
    * Computes the software security code ({@code sts:SoftwareSecurityCode}): SHA-384 of the software
    * id + PIN + document number.
    *
@@ -75,7 +100,7 @@ public final class Cufe {
   }
 
   /**
-   * Tells whether a text looks like a CUFE or CUDE: 96 hexadecimal characters.
+   * Tells whether a text looks like a CUFE, CUDE or CUNE: 96 hexadecimal characters.
    *
    * @param text the text to check
    * @return true if it has the right shape; this does not prove the document exists
