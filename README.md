@@ -65,6 +65,12 @@ CUFE = SHA-384(NumFac + FecFac + HorFac + ValFac + "01" + ValImp1 + "04" + ValIm
 - Para consultar un documento: [catálogo de la DIAN](https://catalogo-vpfe.dian.gov.co/User/SearchDocument).
 - Esto no es asesoría tributaria.
 
+## Seguridad
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/cufe-colombia/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/cufe-colombia)
+
+Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
 ## Contribuir
 
 Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: CUDS del documento soporte, CUDE de nómina electrónica, armar `InvoiceData` leyendo el XML UBL.
