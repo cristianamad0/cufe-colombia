@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/cristianamad0/cufe-colombia/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/cufe-colombia/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/io.github.cristianamad0/cufe-colombia)](https://central.sonatype.com/artifact/io.github.cristianamad0/cufe-colombia) [![Javadoc](https://www.javadoc.io/badge/io.github.cristianamad0/cufe-colombia.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/cufe-colombia) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18209/badge)](https://www.bestpractices.dev/projects/18209)
 
+Español · [English](README.en.md)
+
 **CUFE** y **CUDE** de la facturación electrónica de Colombia (DIAN), **CUNE** de la nómina electrónica, con SHA-384, y el código de seguridad del software. Java 17+, **sin dependencias**.
 
 - Reproduce exactamente el ejemplo del anexo técnico de la DIAN (está en las pruebas).
