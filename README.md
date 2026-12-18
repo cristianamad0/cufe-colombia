@@ -104,6 +104,23 @@ Así lo define el anexo técnico de la nómina electrónica (Resolución DIAN 00
 - Para consultar un documento: [catálogo de la DIAN](https://catalogo-vpfe.dian.gov.co/User/SearchDocument).
 - Esto no es asesoría tributaria.
 
+## Promesas y cómo se comprueban
+
+Solo aparece aquí lo que una prueba o el build revisa. Las pruebas de propiedades generan miles de casos al azar con una semilla fija, así que si una falla, el mensaje trae el caso y se repite igual.
+
+| Promesa | Cómo se comprueba |
+| --- | --- |
+| Reproduce el ejemplo del anexo técnico de la DIAN | `CufeTest`, con los datos del ejemplo publicado. |
+| El CUFE es el SHA-384 de la cadena que define la DIAN | `PropiedadesTest` calcula el SHA-384 aparte y lo compara en 5.000 facturas al azar. |
+| Un centavo de más en el total, otro número, otra fecha u otra clave técnica cambian el CUFE | `PropiedadesTest`, en las mismas facturas. |
+| `1500` y `1500.00` dan el mismo CUFE | `PropiedadesTest`, con valores al azar. |
+| No trae dependencias | Se ve en `pom.xml`: la única dependencia es JUnit, y solo para las pruebas. |
+| Funciona en Java 17 y 21 | CI compila y corre todas las pruebas en ambas versiones en cada cambio. |
+| La cobertura no baja | JaCoCo mide líneas y ramas cubiertas; el build falla si quedan por debajo del piso fijado en `pom.xml`. La cifra de cada ejecución aparece en el resumen del job de CI. |
+| Los casos conocidos dan el resultado esperado | 14 pruebas de ejemplo con valores escritos a mano. |
+
+No cubren: las pruebas no envían facturas a la DIAN; un CUFE correcto no dice que la factura haya sido validada.
+
 ## Seguridad
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/cufe-colombia/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/cufe-colombia)

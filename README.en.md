@@ -104,6 +104,17 @@ As defined in the electronic payroll technical annex (DIAN Resolution 000013 of 
 - To look up a document: [DIAN catalog](https://catalogo-vpfe.dian.gov.co/User/SearchDocument).
 - This is not tax advice.
 
+## What is tested
+
+Only what a test or the build checks:
+
+- The worked example of the DIAN technical annex is reproduced exactly (`CufeTest`).
+- The CUFE is the SHA-384 of the DIAN string, computed separately in `PropiedadesTest` for 5,000 random invoices.
+- One more cent in the total, another number, another date or another technical key changes the CUFE; `1500` and `1500.00` give the same CUFE.
+- CI builds and runs every test on Java 17 and 21, and JaCoCo fails the build if line or branch coverage drops below the floor set in `pom.xml`.
+
+Not covered: the tests do not send invoices to the DIAN, so a correct CUFE does not mean the invoice was accepted.
+
 ## Security
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/cufe-colombia/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/cufe-colombia)
