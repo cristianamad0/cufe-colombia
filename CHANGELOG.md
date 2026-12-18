@@ -1,5 +1,9 @@
 # Changelog
 
+## Sin publicar
+
+- Pruebas de propiedades con miles de casos al azar y semilla fija, piso de cobertura que hace fallar el build si baja, y una tabla de promesas y cómo se comprueban en el README. No cambia el código publicado.
+
 ## 0.2.0
 
 - `Cufe.cune`: CUNE del documento soporte de pago de nómina electrónica y de sus notas de ajuste, según el anexo técnico de la Resolución DIAN 000013 de 2021 (numeral 8.1).
